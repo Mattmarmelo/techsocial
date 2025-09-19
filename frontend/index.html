@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialTech - Notícias de Tecnologia</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><i class="fas fa-code"></i> SocialTech</h1>
+                </div>
+                
+                <div class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#home" class="nav-link active">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#noticias" class="nav-link">Notícias</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#categorias" class="nav-link">Categorias</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#sobre" class="nav-link">Sobre</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-auth">
+                    <div class="user-menu" id="user-menu" style="display: none;">
+                        <div class="user-info">
+                            <img src="images/default-avatar.png" alt="Avatar" class="user-avatar" id="user-avatar">
+                            <span class="user-name" id="user-name">Usuário</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-menu" id="dropdown-menu">
+                            <a href="profile.html" class="dropdown-item">
+                                <i class="fas fa-user"></i> Perfil
+                            </a>
+                            <a href="#" class="dropdown-item" id="logout-btn">
+                                <i class="fas fa-sign-out-alt"></i> Sair
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="auth-buttons" id="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Entrar</a>
+                        <a href="register.html" class="btn btn-primary">Cadastrar</a>
+                    </div>
+                </div>
+                
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Fique por dentro das últimas
+                    <span class="highlight">novidades tech</span>
+                </h1>
+                <p class="hero-description">
+                    Descubra as tendências, inovações e notícias que estão moldando o futuro da tecnologia.
+                    Mantenha-se atualizado com conteúdo de qualidade e análises profundas.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#noticias" class="btn btn-primary btn-large">
+                        <i class="fas fa-newspaper"></i>
+                        Ver Notícias
+                    </a>
+                    <a href="register.html" class="btn btn-outline btn-large">
+                        <i class="fas fa-user-plus"></i>
+                        Criar Conta
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-graphic">
+                    <div class="floating-card card-1">
+                        <i class="fab fa-js-square"></i>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fab fa-react"></i>
+                        <span>React</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-robot"></i>
+                        <span>IA</span>
+                    </div>
+                    <div class="floating-card card-4">
+                        <i class="fab fa-python"></i>
+                        <span>Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section" id="noticias">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Últimas Notícias</h2>
+                <p class="section-description">Fique atualizado com as principais novidades do mundo tech</p>
+            </div>
+            
+            <div class="news-filters">
+                <button class="filter-btn active" data-category="all">Todas</button>
+                <button class="filter-btn" data-category="javascript">JavaScript</button>
+                <button class="filter-btn" data-category="react">React</button>
+                <button class="filter-btn" data-category="ai">IA</button>
+                <button class="filter-btn" data-category="python">Python</button>
+            </div>
+            
+            <div class="news-grid" id="news-grid">
+                <!-- Notícias serão carregadas dinamicamente -->
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Carregando notícias...</p>
+                </div>
+            </div>
+            
+            <div class="load-more-container">
+                <button class="btn btn-outline" id="load-more-btn">
+                    <i class="fas fa-plus"></i>
+                    Carregar Mais
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categorias">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Categorias</h2>
+                <p class="section-description">Explore conteúdo por área de interesse</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p>Novidades, frameworks e bibliotecas JavaScript</p>
+                    <span class="category-count">45 artigos</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h3>React</h3>
+                    <p>Desenvolvimento frontend com React e Next.js</p>
+                    <span class="category-count">32 artigos</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Inteligência Artificial</h3>
+                    <p>IA, Machine Learning e tecnologias emergentes</p>
+                    <span class="category-count">28 artigos</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3>Python</h3>
+                    <p>Desenvolvimento backend e ciência de dados</p>
+                    <span class="category-count">38 artigos</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile</h3>
+                    <p>Desenvolvimento de aplicativos móveis</p>
+                    <span class="category-count">25 artigos</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Cloud</h3>
+                    <p>Computação em nuvem e DevOps</p>
+                    <span class="category-count">31 artigos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="sobre">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Sobre o SocialTech</h2>
+                    <p>
+                        O SocialTech é sua fonte confiável para as últimas notícias e tendências do mundo da tecnologia.
+                        Nossa missão é manter desenvolvedores, profissionais de TI e entusiastas da tecnologia sempre
+                        atualizados com conteúdo de qualidade e análises profundas.
+                    </p>
+                    <p>
+                        Com uma equipe de especialistas e colaboradores apaixonados por tecnologia, oferecemos
+                        cobertura abrangente desde linguagens de programação até as mais recentes inovações
+                        em inteligência artificial e desenvolvimento web.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Artigos Publicados</p>
+                        </div>
+                        <div class="stat">
+                            <h3>10K+</h3>
+                            <p>Leitores Mensais</p>
+                        </div>
+                        <div class="stat">
+                            <h3>50+</h3>
+                            <p>Especialistas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-graphic">
+                        <div class="tech-icons">
+                            <i class="fab fa-html5"></i>
+                            <i class="fab fa-css3-alt"></i>
+                            <i class="fab fa-js-square"></i>
+                            <i class="fab fa-react"></i>
+                            <i class="fab fa-node-js"></i>
+                            <i class="fab fa-python"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <h3><i class="fas fa-code"></i> SocialTech</h3>
+                        <p>Sua fonte confiável para notícias de tecnologia</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categorias</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">JavaScript</a></li>
+                        <li><a href="#" class="footer-link">React</a></li>
+                        <li><a href="#" class="footer-link">Python</a></li>
+                        <li><a href="#" class="footer-link">IA</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Empresa</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Sobre</a></li>
+                        <li><a href="#" class="footer-link">Contato</a></li>
+                        <li><a href="#" class="footer-link">Política de Privacidade</a></li>
+                        <li><a href="#" class="footer-link">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Receba as últimas notícias em seu email</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Seu email" class="newsletter-input">
+                        <button class="btn btn-primary newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 SocialTech. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
+

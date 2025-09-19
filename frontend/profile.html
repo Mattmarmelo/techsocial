@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - SocialTech</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <h1><i class="fas fa-code"></i> SocialTech</h1>
+                    </a>
+                </div>
+                
+                <div class="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html#noticias" class="nav-link">Notícias</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="profile.html" class="nav-link active">Perfil</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-auth">
+                    <div class="user-menu" id="user-menu">
+                        <div class="user-info">
+                            <img src="images/default-avatar.png" alt="Avatar" class="user-avatar" id="user-avatar">
+                            <span class="user-name" id="user-name">Usuário</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-menu" id="dropdown-menu">
+                            <a href="profile.html" class="dropdown-item">
+                                <i class="fas fa-user"></i> Perfil
+                            </a>
+                            <a href="#" class="dropdown-item" id="logout-btn">
+                                <i class="fas fa-sign-out-alt"></i> Sair
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="profile-main">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-avatar-section">
+                    <div class="avatar-container">
+                        <img src="images/default-avatar.png" alt="Avatar" class="profile-avatar" id="profile-avatar">
+                        <button class="avatar-upload-btn" id="avatar-upload-btn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                
+                <div class="profile-info">
+                    <h1 class="profile-name" id="profile-name">Carregando...</h1>
+                    <p class="profile-email" id="profile-email">email@exemplo.com</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Notícias Salvas</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Comentários</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Dias Ativo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <!-- Sidebar -->
+                <div class="profile-sidebar">
+                    <nav class="profile-nav">
+                        <button class="profile-nav-item active" data-tab="personal">
+                            <i class="fas fa-user"></i>
+                            <span>Informações Pessoais</span>
+                        </button>
+                        <button class="profile-nav-item" data-tab="security">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Segurança</span>
+                        </button>
+                        <button class="profile-nav-item" data-tab="notifications">
+                            <i class="fas fa-bell"></i>
+                            <span>Notificações</span>
+                        </button>
+                        <button class="profile-nav-item" data-tab="saved">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Notícias Salvas</span>
+                        </button>
+                        <button class="profile-nav-item" data-tab="activity">
+                            <i class="fas fa-history"></i>
+                            <span>Atividade</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Content Area -->
+                <div class="profile-content-area">
+                    <!-- Personal Information Tab -->
+                    <div class="profile-tab active" id="personal-tab">
+                        <div class="tab-header">
+                            <h2>Informações Pessoais</h2>
+                            <p>Gerencie suas informações básicas</p>
+                        </div>
+
+                        <form class="profile-form" id="personal-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Nome Completo</label>
+                                    <input type="text" id="name" name="name" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" id="email" name="email" class="form-input" readonly>
+                                    <small class="form-help">O email não pode ser alterado</small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Celular</label>
+                                    <div class="phone-input-container">
+                                        <select class="country-code" id="country-code">
+                                            <option value="+55">🇧🇷 +55</option>
+                                            <option value="+1">🇺🇸 +1</option>
+                                            <option value="+44">🇬🇧 +44</option>
+                                            <option value="+49">🇩🇪 +49</option>
+                                        </select>
+                                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="(11) 99999-9999">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bio" class="form-label">Bio</label>
+                                    <textarea id="bio" name="bio" class="form-textarea" rows="3" placeholder="Conte um pouco sobre você..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancel-personal">Cancelar</button>
+                                <button type="submit" class="btn btn-primary" id="save-personal">
+                                    <i class="fas fa-save"></i>
+                                    Salvar Alterações
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div class="profile-tab" id="security-tab">
+                        <div class="tab-header">
+                            <h2>Segurança</h2>
+                            <p>Gerencie sua senha e configurações de segurança</p>
+                        </div>
+
+                        <!-- Change Password -->
+                        <div class="security-section">
+                            <h3>Alterar Senha</h3>
+                            <form class="profile-form" id="password-form">
+                                <div class="form-group">
+                                    <label for="current-password" class="form-label">Senha Atual</label>
+                                    <div class="password-input-container">
+                                        <input type="password" id="current-password" name="current-password" class="form-input" required>
+                                        <button type="button" class="password-toggle">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="new-password" class="form-label">Nova Senha</label>
+                                    <div class="password-input-container">
+                                        <input type="password" id="new-password" name="new-password" class="form-input" required>
+                                        <button type="button" class="password-toggle">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="password-strength" id="password-strength">
+                                        <div class="strength-bar">
+                                            <div class="strength-fill"></div>
+                                        </div>
+                                        <div class="strength-text">Digite uma nova senha</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirm-new-password" class="form-label">Confirmar Nova Senha</label>
+                                    <div class="password-input-container">
+                                        <input type="password" id="confirm-new-password" name="confirm-new-password" class="form-input" required>
+                                        <button type="button" class="password-toggle">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary" id="change-password-btn">
+                                        <i class="fas fa-key"></i>
+                                        Alterar Senha
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Two-Factor Authentication -->
+                        <div class="security-section">
+                            <h3>Autenticação de Dois Fatores</h3>
+                            <div class="two-factor-status">
+                                <div class="status-info">
+                                    <i class="fas fa-shield-alt status-icon"></i>
+                                    <div>
+                                        <h4>2FA Desabilitado</h4>
+                                        <p>Adicione uma camada extra de segurança à sua conta</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline" id="enable-2fa">
+                                    <i class="fas fa-plus"></i>
+                                    Habilitar 2FA
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Connected Accounts -->
+                        <div class="security-section">
+                            <h3>Contas Conectadas</h3>
+                            <div class="connected-accounts">
+                                <div class="account-item">
+                                    <div class="account-info">
+                                        <i class="fab fa-google account-icon"></i>
+                                        <div>
+                                            <h4>Google</h4>
+                                            <p class="account-status" id="google-status">Não conectado</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm" id="connect-google">Conectar</button>
+                                </div>
+
+                                <div class="account-item">
+                                    <div class="account-info">
+                                        <i class="fab fa-github account-icon"></i>
+                                        <div>
+                                            <h4>GitHub</h4>
+                                            <p class="account-status" id="github-status">Não conectado</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm" id="connect-github">Conectar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Tab -->
+                    <div class="profile-tab" id="notifications-tab">
+                        <div class="tab-header">
+                            <h2>Notificações</h2>
+                            <p>Configure como deseja receber notificações</p>
+                        </div>
+
+                        <form class="profile-form" id="notifications-form">
+                            <div class="notification-section">
+                                <h3>Email</h3>
+                                <div class="notification-options">
+                                    <label class="notification-option">
+                                        <input type="checkbox" id="email-news" checked>
+                                        <span class="checkmark"></span>
+                                        <div class="option-info">
+                                            <h4>Novas Notícias</h4>
+                                            <p>Receba as últimas notícias de tecnologia</p>
+                                        </div>
+                                    </label>
+
+                                    <label class="notification-option">
+                                        <input type="checkbox" id="email-newsletter">
+                                        <span class="checkmark"></span>
+                                        <div class="option-info">
+                                            <h4>Newsletter Semanal</h4>
+                                            <p>Resumo semanal das principais notícias</p>
+                                        </div>
+                                    </label>
+
+                                    <label class="notification-option">
+                                        <input type="checkbox" id="email-updates">
+                                        <span class="checkmark"></span>
+                                        <div class="option-info">
+                                            <h4>Atualizações da Conta</h4>
+                                            <p>Alterações importantes em sua conta</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="notification-section">
+                                <h3>SMS</h3>
+                                <div class="notification-options">
+                                    <label class="notification-option">
+                                        <input type="checkbox" id="sms-security">
+                                        <span class="checkmark"></span>
+                                        <div class="option-info">
+                                            <h4>Alertas de Segurança</h4>
+                                            <p>Notificações sobre atividades suspeitas</p>
+                                        </div>
+                                    </label>
+
+                                    <label class="notification-option">
+                                        <input type="checkbox" id="sms-breaking">
+                                        <span class="checkmark"></span>
+                                        <div class="option-info">
+                                            <h4>Notícias Urgentes</h4>
+                                            <p>Apenas as notícias mais importantes</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Salvar Preferências
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Saved News Tab -->
+                    <div class="profile-tab" id="saved-tab">
+                        <div class="tab-header">
+                            <h2>Notícias Salvas</h2>
+                            <p>Suas notícias favoritas em um só lugar</p>
+                        </div>
+
+                        <div class="saved-news" id="saved-news">
+                            <div class="empty-state">
+                                <i class="fas fa-bookmark empty-icon"></i>
+                                <h3>Nenhuma notícia salva</h3>
+                                <p>Comece a salvar notícias interessantes para ler mais tarde</p>
+                                <a href="index.html#noticias" class="btn btn-primary">
+                                    <i class="fas fa-newspaper"></i>
+                                    Ver Notícias
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Tab -->
+                    <div class="profile-tab" id="activity-tab">
+                        <div class="tab-header">
+                            <h2>Atividade Recente</h2>
+                            <p>Histórico das suas ações na plataforma</p>
+                        </div>
+
+                        <div class="activity-timeline" id="activity-timeline">
+                            <div class="empty-state">
+                                <i class="fas fa-history empty-icon"></i>
+                                <h3>Nenhuma atividade recente</h3>
+                                <p>Sua atividade aparecerá aqui conforme você usar a plataforma</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
+

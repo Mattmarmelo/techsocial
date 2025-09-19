@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - SocialTech</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <!-- Header -->
+        <div class="auth-header">
+            <a href="index.html" class="auth-logo">
+                <i class="fas fa-code"></i>
+                <span>SocialTech</span>
+            </a>
+        </div>
+
+        <!-- Register Form -->
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h1>Crie sua conta</h1>
+                <p>Junte-se à comunidade SocialTech</p>
+            </div>
+
+            <div class="auth-card-body">
+                <!-- Social Login Buttons -->
+                <div class="social-login">
+                    <button class="social-btn google-btn" id="google-register">
+                        <i class="fab fa-google"></i>
+                        <span>Cadastrar com Google</span>
+                    </button>
+                    
+                    <button class="social-btn github-btn" id="github-register">
+                        <i class="fab fa-github"></i>
+                        <span>Cadastrar com GitHub</span>
+                    </button>
+                </div>
+
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+
+                <!-- Register Form -->
+                <form class="auth-form" id="register-form">
+                    <div class="form-group">
+                        <label for="name" class="form-label">
+                            <i class="fas fa-user"></i>
+                            Nome Completo
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="form-input" 
+                            placeholder="Seu nome completo"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope"></i>
+                            Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="seu@email.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label">
+                            <i class="fas fa-mobile-alt"></i>
+                            Celular (Opcional)
+                        </label>
+                        <div class="phone-input-container">
+                            <select class="country-code" id="country-code">
+                                <option value="+55">🇧🇷 +55</option>
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+44">🇬🇧 +44</option>
+                                <option value="+49">🇩🇪 +49</option>
+                            </select>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                class="form-input" 
+                                placeholder="(11) 99999-9999"
+                            >
+                        </div>
+                        <small class="form-help">
+                            <i class="fas fa-info-circle"></i>
+                            Adicione seu celular para recuperação de senha via SMS
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock"></i>
+                            Senha
+                        </label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-input" 
+                                placeholder="Sua senha"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Password Strength Indicator -->
+                        <div class="password-strength" id="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill"></div>
+                            </div>
+                            <div class="strength-text">Digite uma senha</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password" class="form-label">
+                            <i class="fas fa-lock"></i>
+                            Confirmar Senha
+                        </label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="confirm-password" 
+                                name="confirm-password" 
+                                class="form-input" 
+                                placeholder="Confirme sua senha"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="confirm-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Privacy -->
+                    <div class="form-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="terms" required>
+                            <span class="checkmark"></span>
+                            Eu aceito os <a href="#" class="auth-link">Termos de Uso</a> e a <a href="#" class="auth-link">Política de Privacidade</a>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="newsletter">
+                            <span class="checkmark"></span>
+                            Quero receber novidades e atualizações por email
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+                        <i class="fas fa-user-plus"></i>
+                        Criar Conta
+                    </button>
+                </form>
+
+                <!-- Email Verification -->
+                <div class="email-verification hidden" id="email-verification">
+                    <div class="verification-icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h3>Verifique seu email</h3>
+                    <p>Enviamos um link de verificação para <span id="email-display"></span></p>
+                    <p class="verification-help">
+                        Clique no link do email para ativar sua conta. Não recebeu o email?
+                    </p>
+                    <button type="button" class="btn btn-outline" id="resend-verification">
+                        <i class="fas fa-paper-plane"></i>
+                        Reenviar Email
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-overlay hidden" id="loading-overlay">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Criando sua conta...</p>
+                    </div>
+                </div>
+
+                <!-- Error Messages -->
+                <div class="alert alert-error hidden" id="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="error-text"></span>
+                </div>
+
+                <!-- Success Messages -->
+                <div class="alert alert-success hidden" id="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="success-text"></span>
+                </div>
+            </div>
+
+            <div class="auth-card-footer">
+                <p>Já tem uma conta? <a href="login.html" class="auth-link">Faça login</a></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="auth-footer">
+            <div class="auth-footer-links">
+                <a href="#" class="footer-link">Termos de Uso</a>
+                <a href="#" class="footer-link">Política de Privacidade</a>
+                <a href="#" class="footer-link">Suporte</a>
+            </div>
+            <p>&copy; 2024 SocialTech. Todos os direitos reservados.</p>
+        </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="auth-bg">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>
+
